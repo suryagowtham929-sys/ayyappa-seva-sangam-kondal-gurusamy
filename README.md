@@ -20,7 +20,7 @@ Mobile-first **MERN** (MongoDB, Express, React, Node.js) temple trip contributio
 1. Push this repo to GitHub.
 2. Create a free MongoDB cluster on **MongoDB Atlas** and copy the connection string (`MONGO_URI`).
 3. On **Render**, create a **Blueprint** (uses `render.yaml`) or a **Web Service**:
-   - **Build Command**: `npm --prefix server install && npm --prefix client install && npm --prefix client run build:web`
+   - **Build Command**: `npm --prefix server install`
    - **Start Command**: `npm --prefix server start`
    - **Environment Variables**:
      - `MONGO_URI`: your MongoDB Atlas connection string

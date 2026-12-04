@@ -3,7 +3,7 @@ services:
     name: ayyappa-seva-sangam-api
     runtime: node
     plan: free
-    buildCommand: npm --prefix server install && npm --prefix client install && npm --prefix client run build:web
+    buildCommand: npm --prefix server install
     startCommand: npm --prefix server start
     healthCheckPath: /api/health
     envVars:
