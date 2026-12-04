@@ -1,0 +1,10 @@
+{
+  "buildCommand": "VITE_APP_ROLE=viewer npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

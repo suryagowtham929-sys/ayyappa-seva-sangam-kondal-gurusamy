@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download, Server } from 'lucide-react';
-import { getEffectiveApiBase, setCustomApiBase } from '../api/client.js';
+import { IS_ADMIN, getEffectiveApiBase, isNativeApp, setCustomApiBase } from '../api/client.js';
 import {
   buildWhatsAppSummary,
   downloadLedgerCsv,
@@ -184,7 +184,7 @@ export function ReportsTab({
           </div>
         </section>
       )}
-      {getEffectiveApiBase() !== '/api' && (
+      {(IS_ADMIN || isNativeApp()) && getEffectiveApiBase() !== '/api' && (
         <section className="card">
           <div className="section-header" style={{ marginBottom: showServerBox ? '10px' : 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>

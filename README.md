@@ -26,7 +26,14 @@ Mobile-first **MERN** (MongoDB, Express, React, Node.js) temple trip contributio
      - `MONGO_URI`: your MongoDB Atlas connection string
      - `ADMIN_KEY`: a secret key (e.g., `gurusamy-2026-secret`) — only the Admin APK sends this key
 
-## 3. Build Admin & User Android APKs (Capacitor)
+## 3. Deploy User View-Only Website on Vercel (Optional)
+1. Import the same GitHub repository in **Vercel**.
+2. Set **Root Directory** to `client` (uses `client/vercel.json`, which builds view-only `viewer` mode).
+3. Add **Environment Variable**:
+   - `VITE_API_BASE_URL`: `https://YOUR-RENDER-SERVICE.onrender.com/api`
+4. Deploy.
+
+## 4. Build Admin & User Android APKs (Capacitor)
 1. Edit [client/.env.admin](client/.env.admin):
    ```env
    VITE_API_BASE_URL=https://YOUR-RENDER-SERVICE.onrender.com/api

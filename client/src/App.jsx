@@ -3,6 +3,7 @@ import {
   IS_ADMIN,
   api,
   getEffectiveApiBase,
+  isNativeApp,
   setCustomAdminKey,
   setCustomApiBase,
 } from './api/client.js';
@@ -293,13 +294,15 @@ export default function App() {
                 >
                   {t(lang, 'retryConnection')}
                 </button>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => setShowServerSettings((prev) => !prev)}
-                >
-                  Server URL
-                </button>
+                {(IS_ADMIN || isNativeApp()) && (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setShowServerSettings((prev) => !prev)}
+                  >
+                    Server URL
+                  </button>
+                )}
               </div>
 
               {showServerSettings && (

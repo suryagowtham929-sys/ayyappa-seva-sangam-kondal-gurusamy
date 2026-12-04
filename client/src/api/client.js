@@ -1,4 +1,11 @@
-const DEFAULT_API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+export function normalizeApiUrl(input) {
+  const cleaned = String(input || '').trim().replace(/\/+$/, '');
+  if (!cleaned) return '/api';
+  if (cleaned === '/api' || cleaned.endsWith('/api')) return cleaned;
+  return `${cleaned}/api`;
+}
+
+const DEFAULT_API_BASE = normalizeApiUrl(import.meta.env.VITE_API_BASE_URL || '/api');
 
 export const APP_ROLE =
   String(import.meta.env.VITE_APP_ROLE || 'admin').trim().toLowerCase() === 'viewer'
@@ -7,11 +14,8 @@ export const APP_ROLE =
 
 export const IS_ADMIN = APP_ROLE === 'admin';
 
-export function normalizeApiUrl(input) {
-  const cleaned = String(input || '').trim().replace(/\/+$/, '');
-  if (!cleaned) return DEFAULT_API_BASE;
-  if (cleaned === '/api' || cleaned.endsWith('/api')) return cleaned;
-  return `${cleaned}/api`;
+export function isNativeApp() {
+  return Boolean(typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.());
 }
 
 export function getEffectiveApiBase() {
