@@ -1,0 +1,21 @@
+{
+  "name": "ayyappa-seva-sangam-expense-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first MERN expense and contribution tracker for AYYAPPA SEVA SANGAM KONDAL GURUSAMY",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev:user": "npm --prefix client run dev:user",
+    "start": "npm --prefix server start",
+    "build": "npm --prefix client run build",
+    "build:admin": "npm --prefix client run build:admin",
+    "build:user": "npm --prefix client run build:user",
+    "apk:admin": "node scripts/build-apks.mjs admin",
+    "apk:user": "node scripts/build-apks.mjs user",
+    "apk:all": "node scripts/build-apks.mjs",
+    "test:server": "npm --prefix server test"
+  }
+}

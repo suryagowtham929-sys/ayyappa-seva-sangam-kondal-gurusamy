@@ -1,0 +1,8 @@
+{
+  "appId": "com.ayyappasevasangam.app",
+  "appName": "AYYAPPA SEVA SANGAM KONDAL GURUSAMY",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

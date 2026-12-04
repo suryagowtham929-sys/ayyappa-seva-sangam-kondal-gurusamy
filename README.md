@@ -1,36 +1,50 @@
 # AYYAPPA SEVA SANGAM KONDAL GURUSAMY
 
-Mobile-first **MERN** (MongoDB, Express, React, Node.js) temple trip contribution and expense tracker with **English & Tamil (தமிழ்)** support.
+Mobile-first **MERN** (MongoDB, Express, React, Node.js) temple trip contribution and expense tracker with **English & Tamil (தமிழ்)** support, **Render** backend deployment, and **Dual Capacitor Android APKs** (**Admin APK** + **User View-Only APK**).
 
-## Features
-- **Single-Trip Ledger**: Clean mobile experience focused on your temple trip with Remaining Balance, Total Paid, Total Expenses, and Collection Overview (no person names shown on Home).
-- **Who Paid & Allotments**: Add people one-by-one or in bulk with fixed or custom allotted amounts, then mark Paid / Not Paid in one tap or record partial/full payments.
-- **Expenses**: Record trip expenses with presets, categories, and quick amount chips.
-- **Bilingual (English / தமிழ்)**: Header language switch toggles UI labels and converts entered/existing names and expense items cleanly.
-- **Exports**: WhatsApp-ready summary copy and CSV ledger download.
-
-## Prerequisites
-- Node.js 18+
-- MongoDB running locally on `mongodb://127.0.0.1:27017` (or set `MONGO_URI` in `server/.env`)
-
-## Setup & Run
-
-1. Install dependencies (from the root `aiyapa` folder):
+## 1. Local Development
+1. Install dependencies:
    ```bash
    npm run install:all
    ```
-
-2. Run **both** Express backend and Vite mobile frontend together (from root `aiyapa`):
+2. Run both Express backend (`:5000`) and Vite frontend (`:5173`) together:
    ```bash
    npm run dev
    ```
-   Open the **Network** URL shown by Vite (e.g. `http://10.70.233.196:5173`) on your mobile phone.
-
-3. Or build and serve everything from port `5000`:
+   To preview the **User (View-Only)** version in browser:
    ```bash
-   npm run build
-   npm start
+   npm run dev:user
    ```
+
+## 2. Deploy Backend on Render
+1. Push this repo to GitHub.
+2. Create a free MongoDB cluster on **MongoDB Atlas** and copy the connection string (`MONGO_URI`).
+3. On **Render**, create a **Blueprint** (uses `render.yaml`) or a **Web Service**:
+   - **Build Command**: `npm --prefix server install && npm --prefix client install && npm --prefix client run build:web`
+   - **Start Command**: `npm --prefix server start`
+   - **Environment Variables**:
+     - `MONGO_URI`: your MongoDB Atlas connection string
+     - `ADMIN_KEY`: a secret key (e.g., `gurusamy-2026-secret`) — only the Admin APK sends this key
+
+## 3. Build Admin & User Android APKs (Capacitor)
+1. Edit [client/.env.admin](client/.env.admin):
+   ```env
+   VITE_API_BASE_URL=https://YOUR-RENDER-SERVICE.onrender.com/api
+   VITE_APP_ROLE=admin
+   VITE_ADMIN_KEY=your-same-admin-key-from-render
+   ```
+2. Edit [client/.env.user](client/.env.user):
+   ```env
+   VITE_API_BASE_URL=https://YOUR-RENDER-SERVICE.onrender.com/api
+   VITE_APP_ROLE=viewer
+   ```
+3. Build both APKs:
+   ```bash
+   npm run apk:all
+   ```
+   Output APKs are saved to `releases/`:
+   - `releases/ayyappa-seva-admin.apk` (`com.ayyappasevasangam.admin` — Full Admin Edit Access)
+   - `releases/ayyappa-seva-user.apk` (`com.ayyappasevasangam.user` — View-Only for Members)
 
 ## Tests
 ```bash

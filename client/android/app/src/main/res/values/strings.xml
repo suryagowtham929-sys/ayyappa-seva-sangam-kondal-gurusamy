@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AYYAPPA SEVA SANGAM KONDAL GURUSAMY</string>
+    <string name="title_activity_main">AYYAPPA SEVA SANGAM KONDAL GURUSAMY</string>
+    <string name="package_name">com.ayyappasevasangam.app</string>
+    <string name="custom_url_scheme">com.ayyappasevasangam.app</string>
+</resources>
