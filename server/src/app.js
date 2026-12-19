@@ -27,14 +27,17 @@ export function createApp() {
   );
   app.use(express.json({ limit: '1mb' }));
 
-  app.get('/api/health', (_req, res) => {
+  const sendHealth = (_req, res) => {
     res.json({
       status: 'ok',
       appName: 'AYYAPPA SEVA SANGAM KONDAL GURUSAMY',
       dbConnected: mongoose.connection.readyState === 1,
       adminProtected: isAdminAuthEnabled(),
     });
-  });
+  };
+
+  app.get('/api/health', sendHealth);
+  app.get('/health', sendHealth);
 
   app.use('/api/trips', tripsRouter);
   app.use('/api/members', membersRouter);
@@ -50,6 +53,8 @@ export function createApp() {
       }
       return res.sendFile(distIndexPath);
     });
+  } else {
+    app.get('/', sendHealth);
   }
 
   app.use('/api', notFoundHandler);
